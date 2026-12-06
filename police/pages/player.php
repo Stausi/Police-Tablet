@@ -84,7 +84,10 @@ if (isset($_SESSION['message'])) {
 
 function sendDiscordWebhook($title, $description, $footer, $timestamp)
 {
-    $webhookurl = "";
+    $webhookurl = DISCORD_WEBHOOK_URL;
+    if ($webhookurl === '' || !function_exists('curl_init')) {
+        return;
+    }
 
     $json_data = json_encode([
         "embeds" => [
@@ -133,7 +136,10 @@ function logPlayerVisit($username, $playerName) {
         mysqli_stmt_close($stmt);
     }
 
-    $webhookUrl = ""; // Ensure this is correct
+    $webhookUrl = DISCORD_WEBHOOK_URL;
+    if ($webhookUrl === '' || !function_exists('curl_init')) {
+        return;
+    }
     $timestamp = date("c");
     $title = "Tjek af KR";
     $description = "Betjent **{$username} - {$firstname} {$lastname}** har tjekket KR for **{$playerName}**.";

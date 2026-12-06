@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             $_SESSION["job"] = 'police';
 
                             // Setup the webhook URL
-                            $webhookurl = "";
+                            $webhookurl = DISCORD_WEBHOOK_URL;
 
                             // Prepare data
                             $full_name = "$username - $firstname $lastname";
@@ -87,7 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-                            // cURL headers for sending JSON
+                            // Only log when a webhook is configured and cURL is available
+                            if ($webhookurl !== '' && function_exists('curl_init')) {
                             $ch = curl_init($webhookurl);
                             curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
                             curl_setopt($ch, CURLOPT_POST, 1);
@@ -100,15 +101,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 echo 'Curl error: ' . curl_error($ch);
                             }
 
-                            // Second request: Send plain text message
-                            curl_setopt($ch, CURLOPT_POSTFIELDS, $payload2);
-                            curl_exec($ch);
-                            if (curl_errno($ch)) {
-                                // Error handling
-                                echo 'Curl error: ' . curl_error($ch);
-                            }
-
                             curl_close($ch);
+                            }
 
                             // Redirect after successful login
                             header("location: dailyreport.php");

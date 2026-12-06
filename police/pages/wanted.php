@@ -13,7 +13,10 @@ $result = $link->query($sql);
 
 function sendDiscordWebhook($title, $description, $footer, $timestamp)
 {
-    $webhookurl = "";
+    $webhookurl = DISCORD_WEBHOOK_URL;
+    if ($webhookurl === '' || !function_exists('curl_init')) {
+        return;
+    }
 
     $json_data = json_encode([
         "embeds" => [
