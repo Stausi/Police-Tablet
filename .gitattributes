@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+
+# Keep vendored third-party code out of GitHub's language statistics
+assets/fonts/fontawesome/** linguist-vendored
+assets/js/*.min.js linguist-vendored
+assets/css/*.min.css linguist-vendored

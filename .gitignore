@@ -1,1 +1,25 @@
+# Composer
 /vendor/
+
+# Uploaded files (keep the placeholder images)
+/assets/playersIMG/*
+!/assets/playersIMG/unknown.png
+/assets/profilesIMG/*
+!/assets/profilesIMG/unknown.png
+/assets/profilesemsIMG/*
+!/assets/profilesemsIMG/unknown.png
+/assets/emsPlayersIMG/*
+!/assets/emsPlayersIMG/unknown.png
+
+# Local environment
+.env
+*.local.php
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

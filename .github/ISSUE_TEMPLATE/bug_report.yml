@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems:** do not use this form, see SECURITY.md.
+  - type: dropdown
+    id: side
+    attributes:
+      label: Which part?
+      options: [Police, EMS, Both, Setup / installation]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Include any error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      placeholder: "8.2"
+  - type: input
+    id: db
+    attributes:
+      label: Database and version
+      placeholder: "MariaDB 10.11"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
