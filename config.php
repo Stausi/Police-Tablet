@@ -11,11 +11,6 @@ define('DB_PASSWORD', 'password');
 define('DB_NAME', 'name');
 define('STEAM_API_KEY', 'key');
 
-define('RCON_ENABLED', false);
-define('RCON_ADDRESS', '');
-define('RCON_PORT', '');
-define('RCON_PASSWORD', '');
-
 $link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
  
 if($link === false){

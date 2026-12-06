@@ -1,6 +1,5 @@
 <?php
 include '../header.php';
-require ('../../q3query.class.php');
 
 $type = $_GET['type'];
 $player = $_GET['player'];
@@ -126,41 +125,6 @@ if (isset($_GET['cases']) && isset($_GET['klip']) && isset($_GET['ticket']) && i
 
             if (mysqli_stmt_execute($stmt)) {
                 header("location: player.php?player=" . $player);
-
-                if (RCON_ENABLED == true) {
-                    $success = false;
-                    $con = new q3query(RCON_ADDRESS, RCON_PORT, $success);
-
-                    if ($success) {
-                        $last_id = mysqli_insert_id($link);
-
-                        $rcon_string = "<h2>Ny bøde fra Politiet</h2><br><p>Journal nummer: " . $last_id . "</p><br><br><p>Sigtet for:</p>";
-                        $rcon_string .= $sigtet_rcon;
-                        $rcon_string .= "<br>";
-
-                        if ($param_ticket > 0)
-                            $rcon_string .= "<p>Samlet bøde på: " . number_format($param_ticket, 0, ",", ".") . ",- DKK</p>";
-                        if ($param_klip > 0)
-                            $rcon_string .= "<p>Samlet antal klip: " . $param_klip . "</p>";
-                        if ($param_prison > 0)
-                            $rcon_string .= "<p>Samlet fængselstid på: " . $param_prison . " måneder</p>";
-
-                        $rcon_string .= "<br><p>Mvh.</p><p>Politiet</p>";
-
-                        $data = array(
-                            'id' => $last_id,
-                            'ticket' => $param_ticket,
-                            'prison' => $param_prison,
-                            'klip' => $param_klip,
-                            'string' => $rcon_string,
-                            'job' => 'police',
-                        );
-
-                        $jsonString = json_encode($data);
-                        // $con->setRconpassword(RCON_PASSWORD);
-                        // $con->rcon("rconadddbokspost " . $phone_number . " " . $jsonString);
-                    }
-                }
             } else {
                 echo "Something went wrong. Please try again later. <br>";
                 printf("Error message: %s\n", $link->error);
